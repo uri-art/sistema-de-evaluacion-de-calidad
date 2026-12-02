@@ -1,0 +1,23 @@
+@model ModuleInfo
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["ActiveModule"] = Model.Key;
+}
+<section class="page-heading">
+    <div><p class="eyebrow">@Model.Group / @Model.Title</p><h1>@Model.Title</h1><p>@Model.Description</p></div>
+    <a class="button secondary" asp-controller="Home" asp-action="Index"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#dashboard"></use></svg> Volver al inicio</a>
+</section>
+<section class="panel module-panel">
+    <div class="module-empty">
+        <span class="module-icon"><svg class="icon" aria-hidden="true"><use href="@(Url.Content("~/img/icons.svg") + "#" + Model.Icon)"></use></svg></span>
+        <span class="tag">En planificación · Parte @Model.Phase</span>
+        <h2>Este módulo aún no está habilitado</h2>
+        <p>@Model.Description Las funciones de esta pantalla se implementarán en las siguientes entregas del proyecto.</p>
+    </div>
+    <div class="feature-grid">
+        @foreach (var feature in Model.Features)
+        {
+            <div class="feature-card"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#layers"></use></svg><div><h3>@feature</h3><p>Función prevista</p></div></div>
+        }
+    </div>
+</section>

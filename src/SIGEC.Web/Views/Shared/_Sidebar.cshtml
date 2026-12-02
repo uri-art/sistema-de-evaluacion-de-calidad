@@ -1,0 +1,28 @@
+@model string
+<a class="brand" asp-controller="Home" asp-action="Index" title="SIGEC — Inicio">
+    <img src="~/img/sigec.svg" alt="" width="42" height="42" />
+    <span class="brand-copy"><strong>SIGEC</strong><small>Gestión de calidad</small></span>
+</a>
+<nav class="sidebar-nav" aria-label="Módulos">
+    <div class="nav-group">
+        <p class="nav-label">General</p>
+        <a class="nav-link @(Model == "inicio" ? "is-active" : "")" asp-controller="Home" asp-action="Index" aria-current="@(Model == "inicio" ? "page" : null)" title="Inicio">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#dashboard"></use></svg><span>Inicio</span>
+        </a>
+    </div>
+    @foreach (var group in ModuleCatalog.All.GroupBy(x => x.Group))
+    {
+        <div class="nav-group">
+            <p class="nav-label">@group.Key</p>
+            @foreach (var item in group)
+            {
+                <a class="nav-link @(Model == item.Key ? "is-active" : "")" asp-controller="Modules" asp-action="Index" asp-route-id="@item.Key" aria-current="@(Model == item.Key ? "page" : null)" title="@item.Title">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="@(Url.Content("~/img/icons.svg") + "#" + item.Icon)"></use></svg><span>@item.Title</span>
+                </a>
+            }
+        </div>
+    }
+</nav>
+<div class="sidebar-bottom">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#shield"></use></svg><div class="sidebar-bottom-copy"><strong>Entorno local</strong><small>Solo datos de prueba</small></div>
+</div>

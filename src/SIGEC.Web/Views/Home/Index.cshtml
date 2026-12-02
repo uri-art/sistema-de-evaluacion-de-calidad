@@ -1,27 +1,59 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>SIGEC | Inicio</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:#f4f7fb;color:#172b46}
-header{background:#16355b;color:white;padding:22px 6vw;font-weight:700;letter-spacing:.08em}main{max-width:1100px;margin:auto;padding:48px 24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1}p{line-height:1.6;color:#4b5f76}.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:32px 0}.module{background:white;border:1px solid #dce5f0;padding:22px;border-radius:12px}.module strong{display:block;margin-bottom:8px}a{display:inline-block;background:#174e94;color:white;border-radius:8px;padding:12px 20px;text-decoration:none}small{color:#4b5f76}
-</style>
-</head>
-<body>
-<header>SIGEC · Entorno local de desarrollo</header>
-<main>
-<h1>Gestión y evaluación de calidad empresarial</h1>
-<p>Base inicial de una plataforma para registrar organizaciones, evaluar requisitos y gestionar acciones de mejora.</p>
-<div class="modules">
-<div class="module"><strong>Empresas</strong><small>Registro y perfil · Pendiente</small></div>
-<div class="module"><strong>Normas y leyes</strong><small>Catálogo versionado · Pendiente</small></div>
-<div class="module"><strong>Auditorías</strong><small>Preguntas y evidencias · Pendiente</small></div>
-<div class="module"><strong>Resultados</strong><small>Indicadores y mejoras · Pendiente</small></div>
+@{
+    ViewData["Title"] = "Inicio";
+    ViewData["ActiveModule"] = "inicio";
+}
+<section class="page-heading">
+    <div><p class="eyebrow">PANEL PRINCIPAL / RESUMEN</p><h1>Resumen general</h1><p>Gestiona la calidad, el cumplimiento y la mejora continua de tus organizaciones.</p></div>
+    <a class="button primary" asp-controller="Modules" asp-action="Index" asp-route-id="empresas"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#building"></use></svg> Ir a empresas <svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#chevron"></use></svg></a>
+</section>
+<section class="welcome-banner" aria-label="Bienvenida">
+    <div><span class="banner-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#shield"></use></svg> Plataforma integral de auditoría</span><h2>La calidad empieza con una evaluación.</h2><p>Centraliza las normas, auditorías y evidencias de cada organización en un solo lugar.</p></div>
+    <div class="banner-art" aria-hidden="true"><svg class="banner-shield" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#shield"></use></svg></div>
+</section>
+<section class="metric-grid" aria-label="Indicadores generales">
+    <a class="metric metric-blue" asp-controller="Modules" asp-action="Index" asp-route-id="empresas"><div class="metric-top"><span class="metric-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#building"></use></svg></span><svg class="icon metric-arrow" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#arrow"></use></svg></div><h2>Empresas registradas</h2><strong class="metric-value">—</strong><small>Sin evaluación disponible</small></a>
+    <a class="metric metric-cyan" asp-controller="Modules" asp-action="Index" asp-route-id="normas"><div class="metric-top"><span class="metric-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#book"></use></svg></span><svg class="icon metric-arrow" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#arrow"></use></svg></div><h2>Normas aplicables</h2><strong class="metric-value">—</strong><small>Sin evaluación disponible</small></a>
+    <a class="metric metric-indigo" asp-controller="Modules" asp-action="Index" asp-route-id="resultados"><div class="metric-top"><span class="metric-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#shield"></use></svg></span><svg class="icon metric-arrow" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#arrow"></use></svg></div><h2>Cumplimiento verificado</h2><strong class="metric-value">—</strong><small>Sin evaluación disponible</small></a>
+    <a class="metric metric-amber" asp-controller="Modules" asp-action="Index" asp-route-id="auditorias"><div class="metric-top"><span class="metric-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#clipboard"></use></svg></span><svg class="icon metric-arrow" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#arrow"></use></svg></div><h2>Auditorías</h2><strong class="metric-value">—</strong><small>Sin evaluación disponible</small></a>
+</section>
+<div class="dashboard-grid">
+    <section class="panel compliance-panel">
+        <div class="panel-head"><div><h2>Estado de cumplimiento</h2><p>Distribución de requisitos evaluados</p></div><span class="tag">Sin datos</span></div>
+        <div class="compliance-body">
+            <div class="donut" role="img" aria-label="Sin datos de cumplimiento"><div><strong>—</strong><small>Sin evaluar</small></div></div>
+            <div class="legend">
+                <div><span class="legend-dot green"></span><span>Cumple</span><strong>—</strong></div>
+                <div><span class="legend-dot amber"></span><span>Parcial</span><strong>—</strong></div>
+                <div><span class="legend-dot red"></span><span>No cumple</span><strong>—</strong></div>
+                <div><span class="legend-dot gray"></span><span>Pendiente</span><strong>—</strong></div>
+            </div>
+        </div>
+        <p class="panel-note"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#info"></use></svg> Los resultados se mostrarán después de evaluar los requisitos aplicables.</p>
+    </section>
+    <section class="panel activity-panel">
+        <div class="panel-head"><div><h2>Actividad reciente</h2><p>Historial del sistema</p></div><svg class="icon muted-icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#clock"></use></svg></div>
+        <div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#clock"></use></svg></span><h3>Sin actividad registrada</h3><p>Las acciones de las empresas y auditorías aparecerán aquí cuando estén disponibles.</p></div>
+        <a class="text-link" asp-controller="Modules" asp-action="Index" asp-route-id="configuracion">Ver administración <svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#chevron"></use></svg></a>
+    </section>
+    <section class="panel trend-panel">
+        <div class="panel-head"><div><h2>Evolución del cumplimiento</h2><p>Comparación de resultados a lo largo del tiempo</p></div><span class="tag">Histórico</span></div>
+        <div class="trend-empty" role="img" aria-label="Gráfica sin resultados históricos">
+            <div class="trend-axis"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+            <div class="trend-grid"><div class="trend-message"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#chart"></use></svg><strong>Aún no hay resultados</strong><small>Se requieren auditorías evaluadas.</small></div></div>
+        </div>
+    </section>
+    <section class="panel setup-panel">
+        <div class="panel-head"><div><h2>Configuración inicial</h2><p>Estado de la plataforma</p></div><svg class="icon muted-icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#layers"></use></svg></div>
+        <div class="setup-row"><span class="setup-icon success"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#check"></use></svg></span><div><strong>Aplicación web</strong><small>Interfaz disponible</small></div><span class="small-state">Lista</span></div>
+        <div class="setup-row"><span class="setup-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#database"></use></svg></span><div><strong>SQL Server</strong><small id="connection-message" role="status" aria-live="polite">Conexión por comprobar</small></div></div>
+        @if (ViewContext.HttpContext.RequestServices.GetService(typeof(IWebHostEnvironment)) is IWebHostEnvironment env && env.IsDevelopment())
+        {
+            <button id="connection-test" class="button secondary full" type="button" data-url="@Url.Action("Conexion", "Home")"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#database"></use></svg> Probar conexión SQL Server</button>
+        }
+        <div class="setup-row"><span class="setup-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#calendar"></use></svg></span><div><strong>Próxima etapa</strong><small>Usuarios y seguridad · Parte 2</small></div></div>
+    </section>
 </div>
-<a href="/Home/Conexion">Probar conexión SQL Server</a>
-<p><small>Prototipo académico. Utilizar exclusivamente datos ficticios. No acredita certificaciones.</small></p>
-</main>
-</body>
-</html>
+<section class="panel audit-panel">
+    <div class="panel-head"><div><h2>Auditorías recientes</h2><p>Consulta las últimas evaluaciones de tus organizaciones.</p></div><a class="text-link" asp-controller="Modules" asp-action="Index" asp-route-id="auditorias">Ver auditorías <svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#chevron"></use></svg></a></div>
+    <div class="table-scroll"><table><thead><tr><th scope="col">Identificador</th><th scope="col">Empresa</th><th scope="col">Alcance</th><th scope="col">Fecha</th><th scope="col">Estado</th></tr></thead><tbody><tr><td colspan="5"><div class="empty-state compact"><span class="empty-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#clipboard"></use></svg></span><h3>Sin auditorías disponibles</h3><p>El registro se habilitará en la Parte 7.</p></div></td></tr></tbody></table></div>
+</section>

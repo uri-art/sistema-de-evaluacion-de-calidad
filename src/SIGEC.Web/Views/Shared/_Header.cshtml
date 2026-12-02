@@ -1,0 +1,20 @@
+@model string
+<header class="topbar">
+    <div class="topbar-start">
+        <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="Contraer menú">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#menu"></use></svg>
+        </button>
+        <div class="breadcrumbs"><span>Panel de gestión</span><svg class="icon breadcrumb-icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#chevron"></use></svg><strong>@Model</strong></div>
+    </div>
+    <div class="topbar-end">
+        <span class="environment"><span class="status-dot"></span>Entorno local</span>
+        <details class="header-popover">
+            <summary class="icon-button" aria-label="Notificaciones" title="Notificaciones"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#bell"></use></svg></summary>
+            <div class="popover-panel"><h2>Notificaciones</h2><p>No hay notificaciones. Este módulo se habilitará en entregas posteriores.</p></div>
+        </details>
+        <details class="header-popover">
+            <summary class="profile-button" aria-label="Perfil de desarrollo"><span class="avatar"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#user"></use></svg></span><span class="profile-copy"><strong>Sesión local</strong><small>Modo desarrollo</small></span><svg class="icon profile-chevron" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#chevron"></use></svg></summary>
+            <div class="popover-panel"><h2>Sesión local</h2><p>El inicio de sesión y los permisos se implementarán en la Parte 2. No se ha autenticado ningún usuario.</p></div>
+        </details>
+    </div>
+</header>
