@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>SIGEC.Web-0b7ed06d-3acd-4ab8-9e3c-88a37ddc0901</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SIGEC.Application/SIGEC.Application.csproj" />
+    <ProjectReference Include="../SIGEC.Infrastructure/SIGEC.Infrastructure.csproj" />
+
+  </ItemGroup>
+</Project>

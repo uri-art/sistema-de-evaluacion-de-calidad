@@ -1,0 +1,17 @@
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+secrets.json
+appsettings.Local.json
+*.mdf
+*.ldf
+*.bak
+*.trn
+*.pfx
+**/uploads/
+**/evidencias/
+.env
