@@ -1,0 +1,18 @@
+@model LoginInput
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Iniciar sesión";
+}
+<div class="auth-card">
+    <img class="auth-mobile-logo" src="~/img/sigec.svg" alt="SIGEC" width="48" height="48" />
+    <p class="eyebrow">ACCESO SEGURO</p><h1>Bienvenido a SIGEC</h1><p class="auth-subtitle">Inicia sesión para acceder al panel de gestión.</p>
+    @if (TempData["Mensaje"] is string mensaje) { <div class="notice" role="status">@mensaje</div> }
+    <form asp-controller="Account" asp-action="Login" method="post" class="security-form">
+        <input asp-for="ReturnUrl" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="validation" role="alert"></div>
+        <div class="field"><label asp-for="Correo"></label><input asp-for="Correo" type="email" autocomplete="username" placeholder="usuario@empresa.mx" required maxlength="256" /><span asp-validation-for="Correo" class="validation"></span></div>
+        <div class="field"><label asp-for="Clave"></label><input asp-for="Clave" autocomplete="current-password" placeholder="Escribe tu contraseña" required maxlength="128" /><span asp-validation-for="Clave" class="validation"></span></div>
+        <button class="button primary full auth-submit" type="submit">Iniciar sesión <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="auth-help"><strong>¿Necesitas acceso?</strong><p>Contacta al administrador de SIGEC para solicitar una cuenta.</p></div>
+</div>

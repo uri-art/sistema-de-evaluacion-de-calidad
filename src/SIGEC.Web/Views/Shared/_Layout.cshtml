@@ -11,6 +11,7 @@
     <title>@title | SIGEC</title>
     <link rel="icon" type="image/svg+xml" href="~/img/sigec.svg" />
     <link rel="stylesheet" href="~/css/sigec.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/security.css" asp-append-version="true" />
 </head>
 <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -22,9 +23,10 @@
         <div class="workspace">
             <partial name="_Header" model="title" />
             <main id="contenido" class="page-content" tabindex="-1">
+                @if (TempData["Mensaje"] is string mensaje) { <div class="notice" role="status">@mensaje</div> }
                 @RenderBody()
             </main>
-            <footer class="app-footer"><span>SIGEC · Sistema Integral de Gestión y Evaluación de Calidad</span><span>v0.2.0 · Prototipo local</span></footer>
+            <footer class="app-footer"><span>SIGEC · Sistema Integral de Gestión y Evaluación de Calidad</span><span>v0.3.0 · Prototipo local</span></footer>
         </div>
     </div>
     <script src="~/js/sigec.js" asp-append-version="true" defer></script>

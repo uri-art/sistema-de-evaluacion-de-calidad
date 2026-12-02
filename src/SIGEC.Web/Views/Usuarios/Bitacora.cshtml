@@ -1,0 +1,6 @@
+@model IReadOnlyList<SIGEC.Domain.EventoBitacora>
+@{ ViewData["Title"] = "Bitácora de seguridad"; ViewData["ActiveModule"] = "configuracion"; }
+<section class="page-heading"><div><p class="eyebrow">ADMINISTRACIÓN / BITÁCORA</p><h1>Bitácora de seguridad</h1><p>Últimos 100 eventos registrados · Fecha UTC.</p></div><a class="button secondary" asp-action="Index">Volver a usuarios</a></section>
+<section class="panel"><div class="table-scroll"><table><thead><tr><th>Fecha UTC</th><th>Acción</th><th>Resultado</th><th>Usuario ID</th><th>Objetivo ID</th></tr></thead><tbody>
+@foreach (var e in Model) { <tr><td>@e.FechaUtc.ToString("yyyy-MM-dd HH:mm:ss")</td><td>@e.Accion</td><td>@e.Resultado</td><td>@(e.UsuarioId ?? "—")</td><td>@(e.ObjetivoId ?? "—")</td></tr> }
+</tbody></table></div></section>

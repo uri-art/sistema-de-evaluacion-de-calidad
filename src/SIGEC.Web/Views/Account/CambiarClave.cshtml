@@ -1,0 +1,10 @@
+@model CambiarClaveInput
+@{ ViewData["Title"] = "Cambiar contraseña"; }
+<section class="page-heading"><div><p class="eyebrow">MI CUENTA</p><h1>Cambiar contraseña</h1><p>Utiliza una contraseña única y robusta.</p></div></section>
+<section class="panel form-panel"><form asp-action="CambiarClave" method="post" class="security-form">
+<div asp-validation-summary="All" class="validation" role="alert"></div>
+<div class="field"><label asp-for="Actual"></label><input asp-for="Actual" autocomplete="current-password" required /></div>
+<div class="field"><label asp-for="Nueva"></label><input asp-for="Nueva" autocomplete="new-password" required minlength="12" maxlength="128" /><small>Al menos 12 caracteres, mayúscula, minúscula, número y símbolo.</small></div>
+<div class="field"><label asp-for="Confirmacion"></label><input asp-for="Confirmacion" autocomplete="new-password" required /></div>
+<div class="form-actions"><a class="button secondary" asp-controller="Home" asp-action="Index">Cancelar</a><button class="button primary" type="submit">Actualizar contraseña</button></div>
+</form></section>

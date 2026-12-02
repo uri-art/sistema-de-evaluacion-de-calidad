@@ -1,4 +1,7 @@
 @model string
+@{
+    var rol = Roles.Todos.FirstOrDefault(r => User.IsInRole(r));
+}
 <header class="topbar">
     <div class="topbar-start">
         <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="Contraer menú">
@@ -13,8 +16,8 @@
             <div class="popover-panel"><h2>Notificaciones</h2><p>No hay notificaciones. Este módulo se habilitará en entregas posteriores.</p></div>
         </details>
         <details class="header-popover">
-            <summary class="profile-button" aria-label="Perfil de desarrollo"><span class="avatar"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#user"></use></svg></span><span class="profile-copy"><strong>Sesión local</strong><small>Modo desarrollo</small></span><svg class="icon profile-chevron" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#chevron"></use></svg></summary>
-            <div class="popover-panel"><h2>Sesión local</h2><p>El inicio de sesión y los permisos se implementarán en la Parte 2. No se ha autenticado ningún usuario.</p></div>
+            <summary class="profile-button" aria-label="Perfil de usuario"><span class="avatar"><svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#user"></use></svg></span><span class="profile-copy"><strong>@User.Identity?.Name</strong><small>@Roles.Etiqueta(rol)</small></span><svg class="icon profile-chevron" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#chevron"></use></svg></summary>
+            <div class="popover-panel"><h2>Mi cuenta</h2><p>@User.Identity?.Name · @Roles.Etiqueta(rol)</p><a class="button secondary full account-action" asp-controller="Account" asp-action="CambiarClave">Cambiar contraseña</a><form asp-controller="Account" asp-action="Logout" method="post"><button class="button primary full account-action" type="submit">Cerrar sesión</button></form></div>
         </details>
     </div>
 </header>

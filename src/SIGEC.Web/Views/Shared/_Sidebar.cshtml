@@ -10,7 +10,7 @@
             <svg class="icon" aria-hidden="true" focusable="false"><use href="@Url.Content("~/img/icons.svg")#dashboard"></use></svg><span>Inicio</span>
         </a>
     </div>
-    @foreach (var group in ModuleCatalog.All.GroupBy(x => x.Group))
+    @foreach (var group in ModuleCatalog.All.Where(x => x.Key != "configuracion" || User.IsInRole(Roles.Administrador)).GroupBy(x => x.Group))
     {
         <div class="nav-group">
             <p class="nav-label">@group.Key</p>

@@ -1,0 +1,20 @@
+@model IReadOnlyList<UsuarioFila>
+@{ ViewData["Title"] = "Usuarios y seguridad"; ViewData["ActiveModule"] = "configuracion"; }
+<section class="page-heading"><div><p class="eyebrow">ADMINISTRACIÓN / SEGURIDAD</p><h1>Usuarios y seguridad</h1><p>Administra las cuentas y permisos de acceso a SIGEC.</p></div><div class="form-actions"><a class="button secondary" asp-action="Bitacora">Bitácora</a><a class="button primary" asp-action="Crear">+ Nuevo usuario</a></div></section>
+<section class="user-metrics"><div class="panel"><small>Cuentas registradas</small><h2>@Model.Count</h2></div><div class="panel"><small>Usuarios activos</small><h2>@Model.Count(x => x.Activo)</h2></div><div class="panel"><small>Bloqueos temporales</small><h2>@Model.Count(x => x.Bloqueado)</h2></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Directorio de usuarios</h2><p>Las cuentas administrativas iniciales no se pueden desactivar ni cambiar de rol aquí.</p></div></div>
+<div class="table-scroll"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+@foreach (var u in Model)
+{
+    <tr><td><strong>@u.Nombre</strong></td><td>@u.Correo</td><td>@Roles.Etiqueta(u.Rol)</td><td><span class="user-state @(u.Activo ? "enabled" : "disabled")">@(u.Activo ? (u.Bloqueado ? "Bloqueado temporalmente" : "Activo") : "Desactivado")</span></td>
+    <td>
+    @if (Roles.EsOperativo(u.Rol))
+    {
+        <div class="user-actions"><form asp-action="Estado" method="post"><input type="hidden" name="id" value="@u.Id" /><input type="hidden" name="activo" value="@(!u.Activo ? "true" : "false")" /><button class="button secondary" type="submit">@(u.Activo ? "Desactivar" : "Activar")</button></form>
+        <form asp-action="CambiarRol" method="post"><input type="hidden" name="id" value="@u.Id" /><input type="hidden" name="rol" value="@(u.Rol == Roles.Auditor ? Roles.Responsable : Roles.Auditor)" /><button class="button secondary" type="submit">Cambiar a @(u.Rol == Roles.Auditor ? "Responsable" : "Auditor")</button></form></div>
+    }
+    else { <span class="tag">Protegido</span> }
+    </td></tr>
+}
+</tbody></table></div></section>
+<section class="panel role-panel"><h2>Roles y permisos</h2><div class="feature-grid"><div class="feature-card"><div><h3>Administrador</h3><p>Administración de usuarios, bitácora y configuración.</p></div></div><div class="feature-card"><div><h3>Auditor</h3><p>Evaluación y validación (funciones futuras).</p></div></div><div class="feature-card"><div><h3>Responsable empresarial</h3><p>Captura de datos y evidencias de su empresa (funciones futuras).</p></div></div></div></section>
